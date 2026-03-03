@@ -182,6 +182,107 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // 6. Custom Personalization Handling
+    const toggleUploadBtn = document.getElementById('toggleUpload');
+    const uploadTray = document.getElementById('uploadTray');
+    const imageUpload = document.getElementById('imageUpload');
+    const audioUpload = document.getElementById('audioUpload');
+
+    toggleUploadBtn.addEventListener('click', () => {
+        uploadTray.classList.toggle('hidden');
+    });
+
+    // Image Upload Handling
+    imageUpload.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                if (bgEl) {
+                    bgEl.style.backgroundImage = `url("${event.target.result}")`;
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // Audio Upload Handling
+    audioUpload.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const url = URL.createObjectURL(file);
+
+            // Add custom song to SONGS object if it doesn't exist
+            if (!SONGS.custom) {
+                SONGS.custom = {
+                    title: 'Your Music',
+                    audio: url,
+                    background: null, // Keep existing or user uploaded background
+                    lyrics: [
+                        "Happy Holi! 🌈",
+                        "Celebrate with your own vibes ✨",
+                        "May your life be full of colors 🎨",
+                        "Enjoy the festival of love ❤️",
+                        "Feel the rhythm of joy 🎶"
+                    ]
+                };
+
+                // Add a button for the custom song
+                const customBtn = document.createElement('button');
+                customBtn.className = 'music-btn';
+                customBtn.setAttribute('data-song', 'custom');
+                customBtn.innerHTML = `<span class="btn-text">🎵 Play Your Music</span>`;
+
+                // Re-bind click event (simplified: just append and bind)
+                document.querySelector('.music-controls').appendChild(customBtn);
+
+                customBtn.addEventListener('click', () => {
+                    // Reuse existing switch logic (manually triggered here for simplicity)
+                    const songKey = 'custom';
+
+                    // Same logic as line 141-181
+                    if (currentSongKey === songKey && audioPlayer.src) {
+                        if (audioPlayer.paused) {
+                            audioPlayer.play().catch(err => console.log(err));
+                            customBtn.querySelector('.btn-text').textContent = `⏸ Pause Your Music`;
+                        } else {
+                            audioPlayer.pause();
+                            customBtn.querySelector('.btn-text').textContent = `🎵 Play Your Music`;
+                        }
+                    } else {
+                        // Reset other buttons
+                        document.querySelectorAll('.music-btn').forEach(b => {
+                            b.classList.remove('active-song');
+                            const key = b.getAttribute('data-song');
+                            if (key && SONGS[key]) {
+                                b.querySelector('.btn-text').textContent = `🎵 Play ${SONGS[key].title}`;
+                            }
+                        });
+
+                        currentSongKey = songKey;
+                        customBtn.classList.add('active-song');
+                        customBtn.querySelector('.btn-text').textContent = `⏸ Pause Your Music`;
+
+                        audioPlayer.src = SONGS.custom.audio;
+                        audioPlayer.play().catch(err => console.log(err));
+
+                        lineIndex = 0;
+                        charIndex = 0;
+                        isDeleting = false;
+                        lyricsEl.textContent = "";
+                    }
+                });
+            } else {
+                // Update existing custom audio
+                SONGS.custom.audio = url;
+                if (currentSongKey === 'custom') {
+                    audioPlayer.src = url;
+                    audioPlayer.play();
+                }
+            }
+        }
+    });
+
     // Initializations
     typeWriter();
     setInterval(createFloatingIcon, 500);
