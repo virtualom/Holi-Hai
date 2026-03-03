@@ -1,0 +1,286 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Outfit:wght@400;700;900&display=swap');
+
+:root {
+    --pink: #ff006e;
+    --purple: #8338ec;
+    --blue: #3a86ff;
+    --yellow: #ffbe0b;
+    --orange: #fb5607;
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --text-white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    /* Move card to bottom */
+    align-items: center;
+    padding-bottom: 5vh;
+    /* Keep some space from the bottom */
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-white);
+    background: #000;
+}
+
+/* Premium Holi Background Image */
+.mesh-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-image: url('Holi outlook.png');
+    /* Default background */
+    background-size: cover;
+    background-position: center;
+    /* Perfectly center the face */
+    background-attachment: fixed;
+    filter: brightness(0.9) saturate(1.1);
+    /* Brighter for better visibility */
+    transition: background-image 1.5s ease-in-out;
+    transform: scale(1.1);
+    /* Slight scale to ensure no edges show during animation */
+    animation: slowZoom 30s ease-in-out infinite alternate;
+}
+
+@keyframes slowZoom {
+    0% {
+        transform: scale(1.1) translate(0, 0);
+    }
+
+    100% {
+        transform: scale(1.15) translate(-2px, -2px);
+    }
+}
+
+
+/* Removed meshFlow animation */
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.2) 100%);
+    /* Lighter overlay */
+    pointer-events: none;
+    z-index: 0;
+}
+
+.card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    /* Even more transparent */
+    backdrop-filter: blur(15px);
+    /* Slightly less blur for better visibility */
+    -webkit-backdrop-filter: blur(15px);
+    padding: 3rem 4rem;
+    /* More compact */
+    border-radius: 40px;
+    border: 1px solid var(--glass-border);
+    text-align: center;
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.4),
+        inset 0 0 20px rgba(255, 255, 255, 0.02);
+    z-index: 10;
+    max-width: 90%;
+    width: 550px;
+    /* Slightly narrower */
+    animation: fadeInUp 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+    margin: 0;
+    font-size: 4rem;
+    font-weight: 900;
+    letter-spacing: -2px;
+    background: linear-gradient(to right, #fff, #bbb);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.glow-text {
+    background: linear-gradient(45deg, var(--pink), var(--yellow), var(--orange), var(--blue));
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rainbowShift 8s linear infinite;
+}
+
+@keyframes rainbowShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.lyrics-container {
+    margin-top: 2rem;
+    font-size: 1.6rem;
+    min-height: 2.5em;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.4;
+}
+
+.music-btn {
+    margin-top: 3rem;
+    padding: 1.2rem 3rem;
+    border: none;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: 'Outfit', sans-serif;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    flex: 1;
+    min-width: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.music-controls {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 3rem;
+}
+
+.active-song {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--pink);
+    box-shadow: 0 0 15px rgba(255, 0, 110, 0.3);
+}
+
+.music-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+}
+
+.music-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.music-btn:hover::before {
+    left: 100%;
+}
+
+.music-btn:active {
+    transform: scale(0.95);
+}
+
+/* Paint Splash Effect */
+.splash {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 5;
+    animation: splashAnim 0.8s ease-out forwards;
+    opacity: 0.7;
+    filter: blur(20px);
+}
+
+@keyframes splashAnim {
+    0% {
+        transform: scale(0);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(20);
+        opacity: 0;
+    }
+}
+
+/* Floating Icons */
+.floating-icon {
+    position: absolute;
+    bottom: -100px;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatUp linear forwards;
+    user-select: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.5);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.5);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .card {
+        padding: 3rem 2rem;
+        width: 90%;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    .lyrics-container {
+        font-size: 1.2rem;
+    }
+}
